@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-card" aria-labelledby="game-title">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Advanced board duel</p>
+          <h1 id="game-title">Tic Tac Toe</h1>
+          <p class="lede">A polished strategy board with adaptive AI and animated match feedback.</p>
+        </div>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" title="Toggle theme">
+          <span id="themeIcon" aria-hidden="true">Dark</span>
+        </button>
+      </header>
+
+      <section class="scoreboard" aria-label="Scoreboard">
+        <article class="score-tile">
+          <span>Player X</span>
+          <strong id="xScore">0</strong>
+        </article>
+        <article class="score-tile">
+          <span>Draws</span>
+          <strong id="drawScore">0</strong>
+        </article>
+        <article class="score-tile">
+          <span id="oScoreLabel">Player O</span>
+          <strong id="oScore">0</strong>
+        </article>
+      </section>
+
+      <div class="controls-grid" aria-label="Game settings">
+        <div class="control-group">
+          <span class="control-label">Mode</span>
+          <div class="segmented" role="group" aria-label="Game mode">
+            <button class="segment active" id="playersMode" type="button">2 Player</button>
+            <button class="segment" id="aiMode" type="button">Vs AI</button>
+          </div>
+        </div>
+
+        <div class="control-group dimmed" id="difficultyGroup">
+          <span class="control-label">AI</span>
+          <div class="segmented" role="group" aria-label="AI difficulty">
+            <button class="segment active" data-difficulty="easy" type="button">Easy</button>
+            <button class="segment" data-difficulty="medium" type="button">Medium</button>
+            <button class="segment" data-difficulty="hard" type="button">Hard</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="status" id="status" aria-live="polite">Player X starts</p>
+
+      <div class="board-wrap">
+        <div class="board" id="board" aria-label="Tic Tac Toe board">
+          <button class="cell" type="button" data-index="0" aria-label="Top left cell"></button>
+          <button class="cell" type="button" data-index="1" aria-label="Top middle cell"></button>
+          <button class="cell" type="button" data-index="2" aria-label="Top right cell"></button>
+          <button class="cell" type="button" data-index="3" aria-label="Middle left cell"></button>
+          <button class="cell" type="button" data-index="4" aria-label="Center cell"></button>
+          <button class="cell" type="button" data-index="5" aria-label="Middle right cell"></button>
+          <button class="cell" type="button" data-index="6" aria-label="Bottom left cell"></button>
+          <button class="cell" type="button" data-index="7" aria-label="Bottom middle cell"></button>
+          <button class="cell" type="button" data-index="8" aria-label="Bottom right cell"></button>
+          <span class="win-line" id="winLine" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <footer class="actions">
+        <button class="primary-btn" id="restartBtn" type="button">Restart</button>
+        <button class="ghost-btn" id="resetBtn" type="button">Reset Scores</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
